@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DebugFlow JavaScript Test - Full Features</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🐛 DebugFlow JavaScript Test - All Features</h1>
+    <p>Make sure the DebugFlow desktop app is running on port 23518!</p>
+    
+    <div class="section">
+        <h2>Basic Tests</h2>
+        <button onclick="testLog()">Test Log</button>
+        <button onclick="testDump()">Test Dump</button>
+        <button onclick="testColors()">Test Colors</button>
+    </div>
+    
+    <div class="section">
+        <h2>Advanced Tests</h2>
+        <button onclick="testException()">Test Exception</button>
+        <button onclick="testMeasure()">Test Measure</button>
+        <button onclick="testComplexData()">Test Complex Data</button>
+    </div>
+
+    <div class="section">
+        <h2>Performance Monitoring</h2>
+        <button onclick="testPerformanceMark()">Test Performance Marks</button>
+        <button onclick="testNavigationTiming()">Test Navigation Timing</button>
+        <button onclick="enableResourceObserver()">Enable Resource Observer</button>
+    </div>
+
+    <div class="section">
+        <h2>Network Interception</h2>
+        <button onclick="enableNetworkInterception()">Enable Network Interception</button>
+        <button onclick="testFetchRequest()">Test Fetch Request</button>
+        <button onclick="testXHRRequest()">Test XHR Request</button>
+        <button onclick="showNetworkStats()">Show Network Stats</button>
+    </div>
+
+    <div class="section">
+        <h2>Console Capture</h2>
+        <button onclick="enableConsoleCapture()">Enable Console Capture</button>
+        <button onclick="testConsoleCapture()">Test Console Logging</button>
+        <button onclick="disableConsoleCapture()">Disable Console Capture</button>
+    </div>
+
+    <script src="../dist/index.umd.js"></script>
+    <script>
+        const df = window.debugFlow;
+
+        function testLog() {
+            df.log('Hello from browser!').green().label('Browser Test');
+        }
+
+        function testDump() {
+            df.dump({
+                message: 'Test data',
+                timestamp: new Date(),
+                user: {
+                    id: 1,
+                    name: 'John Doe',
+                    email: 'john@example.com'
+                }
+            }).purple().label('User Data').tag('test', 'browser');
+        }
+
+        function testColors() {
+            df.log('Red message').red();
+            df.log('Green message').green();
+            df.log('Blue message').blue();
+            df.log('Orange message').orange();
+            df.log('Purple message').purple();
+        }
+
+        function testException() {
+            try {
+                throw new Error('This is a test error');
+            } catch (e) {
+                df.exception(e).red().label('Test Exception');
+            }
+        }
+
+        async function testMeasure() {
+            await df.measure('slow-operation', async () => {
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                return 'Done!';
+            });
+        }
+
+        function testComplexData() {
+            const map = new Map();
+            map.set('key1', 'value1');
+            map.set('key2', { nested: 'object' });
+
+            const set = new Set([1, 2, 3, 4, 5]);
+
+            df.dump({
+                string: 'Hello',
+                number: 42,
+                boolean: true,
+                null: null,
+                undefined: undefined,
+                date: new Date(),
+                array: [1, 2, 3],
+                map: map,
+                set: set,
+                function: function test() {},
+                nested: {
+                    level1: {
+                        level2: {
+                            data: 'deep'
+                        }
+                    }
+                }
+            }).orange().large().label('Complex Data Types');
+        }
+
+        function testPerformanceMark() {
+            df.performance.mark('start');
+            
+            setTimeout(() => {
+                df.performance.mark('end');
+                df.performance.measure('Operation Time', 'start', 'end');
+            }, 500);
+        }
+
+        function testNavigationTiming() {
+            df.performance.getNavigationTiming();
+        }
+
+        function enableResourceObserver() {
+            df.performance.observeResourceTiming();
+            df.performance.observeLongTasks();
+            df.log('Resource observer enabled').green().label('Performance');
+        }
+
+        function enableNetworkInterception() {
+            df.network.interceptFetch();
+            df.network.interceptXHR();
+            df.log('Network interception enabled').green().label('Network');
+        }
+
+        async function testFetchRequest() {
+            try {
+                await fetch('https://jsonplaceholder.typicode.com/todos/1');
+            } catch (e) {
+                console.error('Fetch failed:', e);
+            }
+        }
+
+        function testXHRRequest() {
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', 'https://jsonplaceholder.typicode.com/posts/1');
+            xhr.send();
+        }
+
+        function showNetworkStats() {
+            const stats = df.network.getStats();
+            df.dump(stats).blue().label('Network Statistics');
+        }
+
+        function enableConsoleCapture() {
+            df.console.start();
+            df.log('Console capture enabled').green().label('Console');
+        }
+
+        function testConsoleCapture() {
+            console.log('This is a test log');
+            console.info('This is info');
+            console.warn('This is a warning');
+            console.error('This is an error');
+        }
+
+        function disableConsoleCapture() {
+            df.console.stop();
+            df.log('Console capture disabled').orange().label('Console');
+        }
+
+        df.log('Full feature test page loaded!').green().large().label('Page Load');
+    </script>
+</body>
+</html>
