@@ -1,3 +1,5 @@
+<p align="center"><a href="https://github.com/Debug-Flow" target="_blank"><img src="https://raw.githubusercontent.com/Debug-Flow/art/refs/heads/main/icon.svg" width="80"></a></p>
+
 # DebugFlow JavaScript Driver
 
 JavaScript/Node.js driver for DebugFlow debugging tool.

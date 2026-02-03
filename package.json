@@ -9,7 +9,9 @@
     "types": "dist/index.d.ts",
     "scripts": {
         "build": "rollup -c",
-        "dev": "rollup -c -w"
+        "dev": "rollup -c -w",
+        "test:nodejs": "node test.js",
+        "test:http": "npx http-server -p 8080"
     },
     "keywords": [
         "debugflow",
